@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../web/style.css">
+<style>
+  *,*:before,*:after{transition:none!important;animation:none!important}
+  html,body{width:1920px;height:1080px;overflow:hidden;min-height:0;background:#0b0913}
+  body{position:relative;font-family:'Inter','Segoe UI',Arial,sans-serif}
+  #stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 85% 0%,#3a1440 0%,transparent 45%),radial-gradient(circle at 10% 100%,#1d1a55 0%,transparent 45%),#0b0913}
+  .scene{position:absolute;inset:0;display:none}
+  /* the real app, laid out at 1280x720 and moved by a camera transform */
+  #app{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;border-radius:14px;overflow:hidden;border:1px solid #4a3560;box-shadow:0 40px 140px #000c;background:var(--base)}
+  #app .shell{min-height:0;height:720px;grid-template-columns:255px minmax(0,1fr)}
+  #app .sidebar{height:720px;position:relative;overflow:hidden;gap:14px;padding:20px 17px}
+  #app .sidebar nav{gap:2px}
+  #app .nav-link{padding:7px 13px}
+  #app .main{height:720px;overflow:hidden}
+  #app .view{padding:26px 34px;overflow:hidden}
+  #app .footer{display:none}
+  .view-pane{display:none}
+  #cursor{position:absolute;left:0;top:0;width:52px;height:52px;z-index:50;display:none;filter:drop-shadow(0 4px 8px #000a)}
+  #ring{position:absolute;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:3px solid #f45cae;z-index:49;display:none}
+  #caption{position:absolute;left:0;right:0;bottom:0;height:300px;z-index:60;display:none;background:linear-gradient(180deg,transparent,#0b0913f2 55%);}
+  #caption .txt{position:absolute;left:96px;bottom:70px;font-size:76px;font-weight:850;letter-spacing:-2.5px;line-height:1.05;color:#fff;text-shadow:0 6px 40px #000}
+  #caption .txt em{font-style:normal;color:var(--pink)}
+  #caption .tag{position:absolute;left:100px;bottom:168px;font-size:20px;font-weight:800;letter-spacing:5px;color:var(--gold)}
+  /* hook + outro */
+  .big{position:absolute;left:0;right:0;text-align:center;font-weight:900;letter-spacing:-5px;color:#fff;line-height:1}
+  .big em{font-style:normal;background:linear-gradient(100deg,#f45cae,#9e77ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .smline{position:absolute;left:0;right:0;text-align:center;font-weight:700;color:#c9b7df;letter-spacing:.5px}
+  .crownbig{position:absolute;left:0;right:0;text-align:center;color:var(--gold);text-shadow:0 0 60px #b24c97;line-height:1}
+  .cmd{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 38px 'DejaVu Sans Mono',monospace;color:#8ce4cf;background:#14352f;border:1px solid #2b766d;border-radius:14px;padding:16px 30px}
+  #toastv{position:absolute;right:26px;bottom:22px;background:#342440;border:1px solid #96577e;border-radius:12px;padding:13px 19px;font-size:12px;box-shadow:0 18px 70px #09040e;display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 hook -->
+  <div class="scene" id="s1">
+    <div class="crownbig" id="h0" style="top:150px;font-size:150px">♛</div>
+    <div class="big" id="h1" style="top:340px;font-size:190px">9 modele AI.</div>
+    <div class="big" id="h2" style="top:560px;font-size:190px"><em>Un singur studio.</em></div>
+    <div class="smline" id="h3" style="top:820px;font-size:44px">Totul local, pe PC-ul tău.</div>
+  </div>
+
+  <!-- S2-S5 the app -->
+  <div class="scene" id="sapp">
+    <div id="app">
+      <div class="shell">
+        <aside class="sidebar">
+          <div class="logo"><span class="crown">♛</span><span>VEGA<span class="logo-sub">FANVUE AI STUDIO</span></span></div>
+          <div class="side-caption">WORKSPACE LOCAL</div>
+          <nav id="navigation">
+            <button data-view="dashboard" class="nav-link"><span>◈</span> Prezentare generală</button>
+            <button data-view="models" class="nav-link"><span>♙</span> Cele 9 modele <span class="nav-count">09</span></button>
+            <button data-view="studio" class="nav-link"><span>✦</span> SEO &amp; Content Studio</button>
+            <button data-view="approvals" class="nav-link"><span>✓</span> Centrul de aprobări</button>
+            <button data-view="calendar" class="nav-link"><span>▦</span> Calendar editorial</button>
+            <button data-view="media" class="nav-link"><span>▧</span> Biblioteca media</button>
+            <button data-view="aiStudio" class="nav-link"><span>✧</span> Generator Foto / Video AI</button>
+            <button data-view="mediaStudio" class="nav-link"><span>◉</span> Media Studio · Local</button>
+            <button data-view="characters" class="nav-link"><span>♛</span> Identitate &amp; personalitate</button>
+            <button data-view="editorial" class="nav-link"><span>✎</span> Pachete SEO AI</button>
+            <button data-view="integrations" class="nav-link"><span>◌</span> Integrări &amp; exporturi</button>
+            <button data-view="insights" class="nav-link"><span>▤</span> Analytics manual</button>
+            <button data-view="backup" class="nav-link"><span>⚑</span> Backup &amp; securitate</button>
+            <button data-view="audit" class="nav-link"><span>◷</span> Jurnal &amp; siguranță</button>
+          </nav>
+          <div class="sidebar-bottom">
+            <div class="local-chip"><span class="live-dot"></span> MOTOR LOCAL ACTIV</div>
+          </div>
+        </aside>
+        <main class="main">
+          <header class="topbar">
+            <div class="topbar-left"><span class="crumb">VEGA / <strong id="page-crumb">Prezentare generală</strong></span></div>
+            <div class="topbar-right">
+              <span id="paused-pill" class="status-pill pause">● KILL SWITCH ACTIV</span>
+              <span class="topbar-mode">◌ <span>LOCAL ONLY</span></span>
+              <button class="icon-btn">⇥</button>
+            </div>
+          </header>
+          <div class="view" style="position:relative">
+
+            <div class="view-pane" id="v-dashboard">
+              <div class="page-header"><div><div class="eyebrow">COMMAND CENTER · VEGA</div><h1>Bun venit în studio</h1><p class="subtitle">Coordonează cele 9 modele virtuale, materialele și aprobările — într-un singur loc.</p></div><button class="btn primary">✦ Creează conținut</button></div>
+              <div class="stats">
+                <div class="stat"><span class="stat-ico">♙</span><div class="stat-label">Modele AI</div><div class="stat-value" data-count="9">0</div><div class="stat-sub">Profiluri separate</div></div>
+                <div class="stat"><span class="stat-ico">✎</span><div class="stat-label">Postări în bibliotecă</div><div class="stat-value" data-count="12">0</div><div class="stat-sub">Toate stările</div></div>
+                <div class="stat"><span class="stat-ico">✓</span><div class="stat-label">În așteptarea aprobării</div><div class="stat-value" data-count="2">0</div><div class="stat-sub">Necesită revizuire</div></div>
+                <div class="stat"><span class="stat-ico">▦</span><div class="stat-label">Programate local</div><div class="stat-value" data-count="4">0</div><div class="stat-sub">Nu publică online</div></div>
+              </div>
+              <div class="card"><div class="section-heading"><h2>Cele 9 modele</h2><button class="section-link">Vezi toate →</button></div><div class="model-grid" id="mgrid"></div></div>
+            </div>
+
+            <div class="view-pane" id="v-approvals">
+              <div class="page-header"><div><div class="eyebrow">SUPERVISED WORKFLOW</div><h1>Centrul de aprobări</h1><p class="subtitle">Fiecare material trece prin verificare. Orice editare ulterioară anulează aprobarea.</p></div><button class="btn primary">+ Schiță nouă</button></div>
+              <div class="card"><div class="section-heading"><h2>În verificare</h2><span class="pill yellow" id="rcount">2 materiale</span></div>
+                <div class="post-list">
+                  <article class="post-item" id="post1"><div><div class="post-meta"><span class="pill">Instagram</span><span class="pill yellow" id="p1state">În verificare</span><span class="pill">SFW</span></div><h3>Ținută elegantă pentru o seară în oraș</h3><p>Aria Vale · photo · exemplu</p></div><div class="post-actions"><button class="btn small">Detalii</button><span id="p1review"><button class="btn primary small" id="approve-btn">Aprobă</button> <button class="btn danger small">Respinge</button></span><span id="p1done" style="display:none"><button class="btn secondary small">Programează</button></span></div></article>
+                  <article class="post-item"><div><div class="post-meta"><span class="pill">TikTok</span><span class="pill yellow">În verificare</span><span class="pill">SFW</span></div><h3>O colecție de modă de seară</h3><p>Maya Solis · video · exemplu</p></div><div class="post-actions"><button class="btn small">Detalii</button><button class="btn primary small">Aprobă</button><button class="btn danger small">Respinge</button></div></article>
+                </div>
+              </div>
+              <div id="toastv">✓ Material aprobat.</div>
+            </div>
+
+            <div class="view-pane" id="v-audit">
+              <div class="page-header"><div><div class="eyebrow">SAFETY &amp; AUDIT</div><h1>Control și jurnal</h1><p class="subtitle">Oprește aprobările și programările. Nicio acțiune de publicare online nu există în versiunea curentă.</p></div></div>
+              <div class="grid-2 equal">
+                <div class="card"><div class="switch-wrap"><div><h2>Kill Switch global</h2><p class="sub" id="ksub">Fluxurile de aprobare pot fi folosite</p></div><button id="kill-toggle" class="switch"></button></div>
+                  <div class="alert success" id="kalert">✓ Aprobările și programarea locală sunt permise. Publicarea online rămâne imposibilă.</div></div>
+                <div class="card" id="infra"><h2>Infrastructură și conexiuni</h2><div class="status-line"><span class="pill green">API local</span><span class="pill">SQLite</span><span class="pill">9 profiluri</span></div><div class="status-line" style="margin-top:13px"><span class="pill">Server: neconectat</span><span class="pill">GPU: neconectat</span><span class="pill">OAuth: neconectat</span></div><p class="tip" style="margin-top:18px">Nu expune portul aplicației pe internet.</p><button class="btn secondary small">↓ Export local postări aprobate (JSON)</button></div>
+              </div>
+            </div>
+
+          </div>
+        </main>
+      </div>
+    </div>
+    <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L9.5 19z" fill="#fff" stroke="#1a1425" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    <div id="ring"></div>
+    <div id="caption"><div class="tag" id="ctag"></div><div class="txt" id="ctxt"></div></div>
+  </div>
+
+  <!-- S6 outro -->
+  <div class="scene" id="s6">
+    <div class="crownbig" id="o0" style="top:120px;font-size:130px">♛</div>
+    <div class="big" id="o1" style="top:285px;font-size:170px;letter-spacing:10px">VEGA</div>
+    <div class="smline" id="o1b" style="top:470px;font-size:30px;letter-spacing:12px;color:#e8a4d1;font-weight:800">FANVUE AI STUDIO</div>
+    <div class="big" id="o2" style="top:580px;font-size:92px;letter-spacing:-3px">Studio-ul tău. <em>Controlul tău.</em></div>
+    <div class="cmd" id="o3" style="top:770px">START_VEGA_WINDOWS.bat</div>
+    <div class="smline" id="o4" style="top:900px;font-size:26px;color:#9788ab">v0.9 · local-first · open source pe GitHub</div>
+  </div>
+</div>
+
+<script>
+const MODELS=[["Aria Vale","Soft luxury, eleganță și fashion","calmă, elegantă","rose"],["Maya Solis","Nightlife, fashion urban și glamour","energică, sigură pe sine","violet"],["Elena Hart","Muzică și fashion de scenă","expresivă, creativă","coral"],["Nova Quinn","Fashion modern și beauty","îndrăzneață, modernă","blue"],["Selene Voss","Luxury, beauty și wellness","rafinată, rezervată","gold"],["Claudia Rose","Romantic glamour și lifestyle","caldă, romantică","pink"],["Irina Sky","Travel, stil și lux","optimistă, cosmopolită","sky"],["Liora Maren","City-chic și fashion european","artistică, spontană","purple"],["Evelyn Frost","Icy glamour, beauty și fashion","sofisticată, minimalistă","silver"]];
+const $=s=>document.querySelector(s);
+$('#mgrid').innerHTML=MODELS.map(m=>`<div class="model-card"><div class="model-avatar ${m[3]}">${m[0].split(' ').map(x=>x[0]).join('')}</div><div class="model-info"><div class="model-name">${m[0]}</div><div class="model-niche">${m[1]}</div><div class="model-tag">◦ ${m[2]}</div></div></div>`).join('');
+const cards=[...document.querySelectorAll('#mgrid .model-card')];
+const counts=[...document.querySelectorAll('[data-count]')];
+
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,x)=>a+(b-a)*x;
+function rise(el,t,start,dur=.35,dy=50){const k=eo(p(t,start,start+dur));el.style.opacity=k;el.style.transform=(el.dataset.tx||'')+`translateY(${(1-k)*dy}px)`;}
+
+// scene windows (seconds) — every cut on a 120 BPM beat
+const CUT={s1:[0,3],dash:[3,7],appr:[7,11],kill:[11,14],infra:[14,17],s6:[17,20]};
+// camera keyframes for #app: [scale, x, y] (stage px)
+const CAM={
+  dash:[[1.32,115,60],[1.42,50,-100]],
+  appr:[[1.5,0,0],[1.75,-320,-95]],
+  kill:[[1.5,0,0],[1.6,-128,-10]],
+  infra:[[1.6,-128,-10],[1.9,-512,-93]],
+};
+const CAP={
+  dash:['COMMAND CENTER','Nouă personaje AI. <em>Un singur panou.</em>'],
+  appr:['APROBĂRI','VEGA pregătește. <em>Tu aprobi.</em>'],
+  kill:['KILL SWITCH','Un buton <em>oprește tot.</em>'],
+  infra:['LOCAL ONLY','Fără cloud. Fără server. <em>Fără abonamente.</em>'],
+};
+function show(id,on){$(id).style.display=on?'block':'none';}
+function setView(v,crumb){for(const x of ['dashboard','approvals','audit'])$('#v-'+x).style.display=(x===v?'block':'none');
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.toggle('active',n.dataset.view===v));$('#page-crumb').textContent=crumb;}
+function cam(a,b,k){const s=lerp(a[0],b[0],k),x=lerp(a[1],b[1],k),y=lerp(a[2],b[2],k);$('#app').style.transform=`translate(${x}px,${y}px) scale(${s})`;return [s,x,y];}
+function cursorAt(x,y,press){const c=$('#cursor');c.style.display='block';c.style.transform=`translate(${x}px,${y}px) scale(${press?0.86:1})`;}
+function ring(x,y,t,t0){const k=p(t,t0,t0+.45);const r=$('#ring');if(k<=0||k>=1){r.style.display='none';return;}r.style.display='block';r.style.transform=`translate(${x}px,${y}px) scale(${.3+k*1.2})`;r.style.opacity=1-k;}
+// position of an element in stage px under the current camera
+function stagePos(el,c,fx=.5,fy=.5){let x=0,y=0,e=el;const w=el.offsetWidth,h=el.offsetHeight;while(e&&e.id!=='app'){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}return [c[1]+(x+w*fx)*c[0],c[2]+(y+h*fy)*c[0]];}
+
+window.setTime=function(t){
+  show('#s1',t<CUT.s1[1]);show('#sapp',t>=3&&t<17);show('#s6',t>=17);
+  $('#cursor').style.display='none';$('#ring').style.display='none';
+  if(t<3){
+    rise($('#h0'),t,0.0,.4,30);rise($('#h1'),t,0.1,.35);rise($('#h2'),t,0.6,.35);rise($('#h3'),t,1.2,.35,30);
+    const out=1-p(t,2.78,2.98);$('#s1').style.opacity=out;
+    return;
+  }
+  if(t<17){
+    const key=t<7?'dash':t<11?'appr':t<14?'kill':'infra';
+    const [a,b]=CUT[key];
+    // dip through background at cuts (no cut inside kill->infra: same view, camera pan)
+    let op=1;
+    if(key!=='infra')op=Math.min(op,eo(p(t,a,a+.28)));
+    if(key!=='kill')op=Math.min(op,1-p(t,b-.2,b-.02));
+    $('#app').style.opacity=op;
+    const c=cam(CAM[key][0],CAM[key][1],key==='infra'?eio(p(t,a,a+.9)):eo(p(t,a,b)*1)*(key==='dash'?1:0)+(key==='dash'?0:eio(p(t,a+.2,a+1.3))));
+    // caption
+    show('#caption',true);$('#ctag').textContent=CAP[key][0];$('#ctxt').innerHTML=CAP[key][1];
+    const ck=eo(p(t,a+.12,a+.42))*(1-p(t,b-.2,b-.04));
+    $('#ctxt').style.opacity=ck;$('#ctag').style.opacity=ck;$('#ctxt').style.transform=`translateY(${(1-eo(p(t,a+.12,a+.42)))*40}px)`;
+    $('#paused-pill').style.display='none';
+    if(key==='dash'){
+      setView('dashboard','Prezentare generală');
+      counts.forEach((el,i)=>{el.textContent=Math.round(+el.dataset.count*eo(p(t,3.4+i*.12,4.4+i*.12)));});
+      cards.forEach((el,i)=>{const k=eo(p(t,4.0+i*.11,4.3+i*.11));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*18}px)`;});
+    }else if(key==='appr'){
+      setView('approvals','Centrul de aprobări');
+      const click=9.0, done=t>=click;
+      $('#p1state').textContent=done?'Aprobată':'În verificare';$('#p1state').className='pill '+(done?'green':'yellow');
+      $('#p1review').style.display=done?'none':'inline';$('#p1done').style.display=done?'inline':'none';
+      $('#rcount').textContent=done?'1 material':'2 materiale';
+      $('#post1').style.borderColor=done?'#368678':'';$('#post1').style.boxShadow=done?`0 0 ${30*(1-p(t,click,click+1))}px #67e7cf80`:'';
+      const tk=eo(p(t,click+.05,click+.3));$('#toastv').style.display=done?'block':'none';$('#toastv').style.opacity=tk;$('#toastv').style.transform=`translateY(${(1-tk)*14}px)`;
+      const tgt=stagePos($('#approve-btn'),c,.5,.6);const k=eio(p(t,8.1,8.85));
+      cursorAt(lerp(1500,tgt[0],k),lerp(900,tgt[1],k),t>=click-.05&&t<click+.12);ring(tgt[0],tgt[1],t,click);
+    }else{
+      setView('audit','Jurnal & siguranță');
+      const click=12.5,on=t>=click;
+      $('#kill-toggle').className='switch'+(on?' on':'');
+      $('#ksub').textContent=on?'Sistem pus pe pauză':'Fluxurile de aprobare pot fi folosite';
+      $('#kalert').className='alert'+(on?'':' success');
+      $('#kalert').textContent=on?'⏸ Aprobările și programările sunt blocate.':'✓ Aprobările și programarea locală sunt permise. Publicarea online rămâne imposibilă.';
+      $('#paused-pill').style.display=on?'inline-flex':'none';
+      if(key==='kill'){const tgt=stagePos($('#kill-toggle'),c,.5,.6);const k=eio(p(t,11.6,12.35));
+        cursorAt(lerp(1400,tgt[0],k),lerp(950,tgt[1],k),t>=click-.05&&t<click+.12);ring(tgt[0],tgt[1],t,click);}
+    }
+    return;
+  }
+  rise($('#o0'),t,17.05,.35,30);rise($('#o1'),t,17.1,.35);rise($('#o1b'),t,17.25,.35,20);rise($('#o2'),t,17.6,.4);
+  $('#o3').dataset.tx='translateX(-50%) ';rise($('#o3'),t,18.1,.35,30);rise($('#o4'),t,18.4,.35,20);
+};
+window.ready=document.fonts.ready.then(()=>true);
+</script>
+</body>
+</html>
